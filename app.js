@@ -22,7 +22,13 @@ const initialProducts = [
 // CONFIGURATION
 // ========================================
 
-const API = (window.BIGGIES_API_BASE || 'http://localhost:4000/api').replace(/\/$/, '');
+if (!API) {
+  apiOnline = false;
+  products = initialProducts;
+  renderProducts();
+  renderShowcase();
+  return;
+}
 
 const money = n =>
   '₦' + Number(n || 0).toLocaleString('en-NG');
