@@ -1649,3 +1649,28 @@ textarea:focus-visible {
         text-align: center !important;
     }
 }
+
+/* BIGGIES TECHMART — PRODUCT IMAGE DISPLAY FIX */
+
+.product-grid .product-card img,
+.product-grid .product-image img,
+.product-grid img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.product-grid .product-card,
+.product-grid .product-image {
+  overflow: hidden;
+}
+
+.product-grid .product-card img {
+  max-width: 100%;
+}
