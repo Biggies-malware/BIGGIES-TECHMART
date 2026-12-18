@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18283f">
+  <title>BIGGIES TECHMART | Admin</title>
+
+  <!-- New professional admin stylesheet -->
+  <link rel="stylesheet" href="admin-new.css">
+
+  <style>
+    .admin-logo {
+      width: 230px;
+      height: 85px;
+      object-fit: contain;
+      display: block;
+      max-width: 100%;
+    }
+
+    #login-screen .admin-logo {
+      width: 250px;
+      height: 100px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar .admin-logo {
+      width: 200px;
+      height: 75px;
+    }
+
+    #login-screen .brand,
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      #login-screen .admin-logo {
+        width: 210px;
+        height: 85px;
+      }
+
+      .sidebar .admin-logo {
+        width: 170px;
+        height: 65px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ADMIN LOGIN -->
+  <section id="login-screen" style="max-width:440px;margin:8vh auto;padding:28px;background:#fff;border:1px solid #e4e8ef;border-radius:12px">
+
+    <div class="brand">
+      <img
+        src="assets/images/logo.png"
+        alt="BIGGIES TECHMART"
+        class="admin-logo"
+      >
+    </div>
+
+    <h1>Administrator sign in</h1>
+    <p>Use your authorised staff account to manage the store.</p>
+
+    <form id="login-form">
+      <label>
+        Email
+        <input id="login-email" type="email" autocomplete="username" required>
+      </label>
+
+      <label>
+        Password
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button class="primary" style="margin-top:14px">Sign in</button>
+      <p id="login-error" role="alert"></p>
+    </form>
+
+    <small>Owner credentials are configured securely in the backend environment.</small>
+  </section>
+
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-app" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <a class="brand" href="index.html">
+        <img
+          src="assets/images/logo.png"
+          alt="BIGGIES TECHMART"
+          class="admin-logo"
+        >
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <button class="nav active" data-tab="overview">▦ Overview</button>
+      <button class="nav" data-tab="products">▣ Products & inventory</button>
+      <button class="nav" data-tab="orders">▤ Orders</button>
+      <button class="nav" data-tab="staff">♙ Staff & permissions</button>
+
+      <div class="side-bottom">
+        <a href="index.html">← View storefront</a>
+        <button id="logout">Sign out</button>
+        <small>Connected to central store API</small>
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <header>
+        <div>
+          <p class="eyebrow">STORE MANAGEMENT</p>
+          <h1 id="page-title">Overview</h1>
+        </div>
+
+        
+<div class="admin-user">
+
+  <img
+    id="admin-profile-image"
+    class="avatar"
+    alt="Admin profile picture"
+    hidden
+  >
+
+  <span class="avatar" id="admin-avatar-fallback">B</span>
+
+  <div class="admin-user-details">
+
+    <b id="admin-name">Staff account</b>
+
+    <small id="admin-role">Authorised staff</small>
+
+    <button
+      type="button"
+      id="change-profile-picture"
+      class="profile-picture-button"
+    >
+      Change picture
+    </button>
+
+    <input
+      type="file"
+      id="profile-picture-file"
+      name="profilePicture"
+      accept="image/jpeg,image/png,image/webp"
+      hidden
+    >
+
+  </div>
+
+</div>
+
+
+      </header>
+
+      <p id="admin-message" class="notice" role="status"></p>
+
+
+      <!-- OVERVIEW -->
+      <section class="panel active" id="overview">
+
+        <div class="stats">
+          <div>
+            <small>Products</small>
+            <strong id="stat-products">—</strong>
+          </div>
+
+          <div>
+            <small>Orders</small>
+            <strong id="stat-orders">—</strong>
+          </div>
+
+          <div>
+            <small>Inventory units</small>
+            <strong id="stat-stock">—</strong>
+          </div>
+
+          <div>
+            <small>Order value</small>
+            <strong id="stat-sales">—</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Quick actions</h2>
+
+          <div class="quick">
+            <button class="primary" onclick="showTab('products')">＋ Manage products</button>
+            <button onclick="showTab('orders')">View orders</button>
+            <button id="export-orders">Download orders CSV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Recent orders</h2>
+          <div id="recent-orders"></div>
+        </div>
+
+      </section>
+
+
+      <!-- PRODUCTS AND INVENTORY -->
+      <section class="panel" id="products">
+
+        <div class="card">
+
+          <div class="card-head">
+            <div>
+              <h2>Product catalogue</h2>
+              <p>Changes are saved to the shared database.</p>
+            </div>
+
+            <button class="primary" id="show-add">＋ Add product</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="product-rows"></tbody>
+            </table>
+          </div>
+
+        </div>
+
+
+        <!-- ADD / EDIT PRODUCT FORM -->
+        <div class="card" id="product-form-card" hidden>
+
+          <h2 id="form-title">Add product</h2>
+
+          <form id="product-form">
+
+            <input type="hidden" id="product-id">
+
+            <div class="form-grid">
+
+              <label>
+                Product name
+                <input id="p-name" required minlength="2">
+              </label>
+
+              <label>
+                SKU
+                <input id="p-sku">
+              </label>
+
+              <label>
+                Category
+                <select id="p-category" required>
+                  <option>Computers & Accessories</option>
+                  <option>Solar CCTV & Security</option>
+                  <option>Solar Lighting</option>
+                  <option>Solar Power Systems</option>
+                  <option>Phones & Accessories</option>
+                  <option>Smart Gadgets</option>
+                  <option>Home & Lifestyle Electronics</option>
+                </select>
+              </label>
+
+              <label>
+                Selling price (₦)
+                <input id="p-price" type="number" min="0" step="1" required>
+              </label>
+
+              <label>
+                Stock quantity
+                <input id="p-stock" type="number" min="0" step="1" required>
+              </label>
+
+              <label>
+                Product Image
+                <input
+                  id="p-image-file"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                >
+              </label>
+
+              <div class="image-preview-container">
+
+                <img
+                  id="p-image-preview"
+                  src=""
+                  alt="Product image preview"
+                  style="display:none;width:150px;height:150px;object-fit:contain;border-radius:10px;"
+                >
+
+                <p id="image-upload-status">
+                  Choose a product image (JPG, PNG or WebP, maximum 5MB).
+                </p>
+
+              </div>
+
+              <label>
+                Description
+                <input id="p-description">
+              </label>
+
+            </div>
+
+            <div class="form-actions">
+              <button class="primary" type="submit">Save product</button>
+              <button type="button" id="cancel-form">Cancel</button>
+            </div>
+
+          </form>
+
+        </div>
+
+      </section>
+
+
+      <!-- ORDERS -->
+      <section class="panel" id="orders">
+
+        <div class="card">
+
+          <div class="card-head">
+            <div>
+              <h2>Customer orders</h2>
+              <p>Review and update order fulfilment status.</p>
+            </div>
+
+            <button class="primary" id="export-orders-2">↓ Export CSV</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Order status</th>
+                  <th>Update</th>
+                </tr>
+              </thead>
+
+              <tbody id="order-rows"></tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- STAFF MANAGEMENT -->
+      <section class="panel" id="staff">
+
+        <div class="card">
+
+          <div class="card-head">
+            <div>
+              <h2>Staff accounts</h2>
+              <p>Individual accounts with API-enforced roles.</p>
+            </div>
+
+            <button class="primary" id="add-staff">＋ Create staff</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="staff-rows"></tbody>
+            </table>
+          </div>
+
+          <p class="tip">
+            Staff creation is restricted to Super Administrators.
+            Configure a unique strong password for each staff member.
+          </p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- JAVASCRIPT: KEEP THESE CONNECTIONS -->
+  <script src="config.js"></script>
+  <script src="admin.js?v=profile-upload-2"></script>
+
+</body>
+</html>

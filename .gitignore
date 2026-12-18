@@ -1,4 +1,4 @@
-# elm-package generated files
-elm-stuff
-# elm-repl generated files
-repl-temp-*
+.env
+backend/.env
+node_modules/
+backend/node_modules/
