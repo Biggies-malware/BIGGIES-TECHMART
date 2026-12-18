@@ -33,17 +33,24 @@
     });
   }
 
-  function resolveImage(url) {
-    if (!url) return '';
-    try {
-      if (url.startsWith('/')) {
-        return new URL(url, new URL(API_BASE).origin).href;
-      }
-      return new URL(url).href;
-    } catch {
-      return '';
-    }
+ function resolveImage(url) {
+  if (!url) return '';
+  const value = String(url).trim();
+  if (!value) return '';
+
+  if (!/^https?:\/\//i.test(value) && !value.startsWith('/')) {
+    return value.replace(/^\.\//, '');
   }
+
+  try {
+    if (value.startsWith('/')) {
+      return new URL(value, new URL(API_BASE).origin).href;
+    }
+    return new URL(value).href;
+  } catch {
+    return '';
+  }
+}
 
   function buildSlides() {
     const stocked = items.filter(function (p) {
