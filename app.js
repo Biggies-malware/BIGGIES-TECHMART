@@ -88,13 +88,19 @@ function esc(value) {
 
 function getImageUrl(imageUrl) {
   if (!imageUrl) return '';
+  const value = String(imageUrl).trim();
+  if (!value) return '';
+
+  // Keep relative paths (e.g. assets/products/...) relative to GitHub Pages
+  if (!/^https?:\/\//i.test(value) && !value.startsWith('/')) {
+    return value.replace(/^\.\//, '');
+  }
 
   try {
-    if (imageUrl.startsWith('/')) {
-      return new URL(imageUrl, new URL(API).origin).href;
+    if (value.startsWith('/')) {
+      return new URL(value, new URL(API).origin).href;
     }
-
-    return new URL(imageUrl).href;
+    return new URL(value).href;
   } catch {
     return '';
   }
